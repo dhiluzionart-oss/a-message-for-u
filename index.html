@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Mail 🍑</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff5f0 0%, #ffdfd3 100%);
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Dekorasi Latar Belakang */
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: rise 10s infinite ease-in;
+            pointer-events: none;
+        }
+        @keyframes rise {
+            0% { transform: translateY(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+
+        /* Emoji Melayang di Belakang */
+        .emoji-float {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.4;
+            pointer-events: none;
+            animation: float 15s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-110vh) rotate(360deg); }
+        }
+
+        /* Kotak Surat Utama */
+        .envelope {
+            width: 280px;
+            background: #ffffff;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(255, 150, 120, 0.15);
+            border: 2px solid #ffebe6;
+            cursor: pointer;
+            z-index: 10;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .envelope h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d17a60;
+            font-size: 1.8rem;
+            margin: 0 0 10px 0;
+        }
+
+        .envelope h2 { 
+            color: #ff9a8b; 
+            font-size: 1.1rem; 
+            margin: 10px 0;
+            background: #fff0eb;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* Barisan Emoji yang Bergerak-gerak */
+        .emoji-bounce-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            font-size: 22px;
+        }
+
+        .emoji-bounce-row span {
+            animation: bounce 1.5s infinite ease-in-out;
+        }
+
+        .emoji-bounce-row span:nth-child(2) { animation-delay: 0.2s; }
+        .emoji-bounce-row span:nth-child(3) { animation-delay: 0.4s; }
+        .emoji-bounce-row span:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.2); }
+        }
+
+        /* Popup Kartu Pesan */
+        #message-card {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 320px;
+            background: #ffffff;
+            padding: 40px 20px;
+            border-radius: 30px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.12);
+            text-align: center;
+            z-index: 20;
+            border: 3px solid #ffdfd3;
+        }
+
+        #message-card p {
+            color: #d17a60;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .close-btn {
+            margin-top: 30px;
+            background: #ffdfd3;
+            color: #d17a60;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <script>
+        for (let i = 0; i < 12; i++) {
+            let b = document.createElement('div');
+            b.className = 'bubble';
+            let size = Math.random() * 20 + 5 + 'px';
+            b.style.width = size; b.style.height = size;
+            b.style.left = Math.random() * 100 + '%';
+            b.style.animationDuration = Math.random() * 5 + 8 + 's';
+            document.body.appendChild(b);
+        }
+
+        const icons = ['🍑', '🧸', '🎀', '✨', '🍭', '🍓'];
+        for (let i = 0; i < 8; i++) {
+            let f = document.createElement('div');
+            f.className = 'emoji-float';
+            f.innerText = icons[Math.floor(Math.random() * icons.length)];
+            f.style.left = Math.random() * 100 + '%';
+            f.style.top = '110%';
+            f.style.animationDuration = Math.random() * 10 + 10 + 's';
+            f.style.animationDelay = Math.random() * 8 + 's';
+            document.body.appendChild(f);
+        }
+    </script>
+
+    <div class="envelope" onclick="openLetter()">
+        <h1>Hey it's a mail for U</h1>
+        <h2>click if you love me</h2>
+        <div class="emoji-bounce-row">
+            <span>🍑</span>
+            <span>🎀</span>
+            <span>🧸</span>
+            <span>✨</span>
+        </div>
+    </div>
+
+    <div id="message-card">
+        <p>when will you call me? -_-</p>
+        <div style="font-size: 30px; margin-top: 15px;">🤳💖</div>
+        <button class="close-btn" onclick="closeLetter()">Ok, I will! ✨</button>
+    </div>
+
+    <script>
+        function openLetter() {
+            document.getElementById('message-card').style.display = 'block';
+        }
+
+        function closeLetter() {
+            document.getElementById('message-card').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
